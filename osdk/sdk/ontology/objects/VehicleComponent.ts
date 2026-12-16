@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VehicleManufacturingPackage } from './VehicleManufacturingPackage.js';
 import type { ManufacturingProcess } from './ManufacturingProcess.js';
+import type { VehicleManufacturingPackage } from './VehicleManufacturingPackage.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +20,35 @@ import type {
 
 export namespace VehicleComponent {
   export type PropertyKeys =
-    | 'componentCategory'
+    | 'canonicalTargetId'
     | 'componentName'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isStandardPart'
-    | 'materialGrade'
-    | 'unitWeightKg'
+    | 'isPrototype'
+    | 'lastModifiedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'weightGrams';
 
   export interface Links {
-    readonly parentPackage: $SingleLinkAccessor<VehicleManufacturingPackage>;
-    readonly referencingProcesses: ManufacturingProcess.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly package: $SingleLinkAccessor<VehicleManufacturingPackage>;
+    readonly processes: ManufacturingProcess.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ComponentCategory'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly componentCategory: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +88,27 @@ export namespace VehicleComponent {
     /**
      *   property status: active
      *
-     *   display name: 'IsStandardPart'
+     *   display name: 'IsPrototype'
      */
-    readonly isStandardPart: $PropType['boolean'] | undefined;
+    readonly isPrototype: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterialGrade'
+     *   display name: 'LastModifiedAt'
      */
-    readonly materialGrade: $PropType['string'] | undefined;
+    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UnitWeightKg'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly unitWeightKg: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,6 +121,12 @@ export namespace VehicleComponent {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WeightGrams'
+     */
+    readonly weightGrams: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +157,7 @@ export interface VehicleComponent extends $ObjectTypeDefinition {
     strictProps: VehicleComponent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VehicleComponent';
-    description: 'An individual component or subassembly referenced within a manufacturing package.';
+    description: 'A physical automotive component tracked through its manufacturing lifecycle.';
     displayName: 'Vehicle Component';
     icon: {
       type: 'blueprint';
@@ -148,14 +166,16 @@ export interface VehicleComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentPackage: $ObjectMetadata.Link<VehicleManufacturingPackage, false>;
-      referencingProcesses: $ObjectMetadata.Link<ManufacturingProcess, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      package: $ObjectMetadata.Link<VehicleManufacturingPackage, false>;
+      processes: $ObjectMetadata.Link<ManufacturingProcess, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +184,9 @@ export interface VehicleComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ComponentCategory'
+       *   display name: 'CanonicalTargetId'
        */
-      componentCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +226,27 @@ export interface VehicleComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsStandardPart'
+       *   display name: 'IsPrototype'
        */
-      isStandardPart: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPrototype: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialGrade'
+       *   display name: 'LastModifiedAt'
        */
-      materialGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UnitWeightKg'
+       *   display name: 'OntologyVerificationState'
        */
-      unitWeightKg: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,6 +259,12 @@ export interface VehicleComponent extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WeightGrams'
+       */
+      weightGrams: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.VehicleComponent';
     status: 'ACTIVE';

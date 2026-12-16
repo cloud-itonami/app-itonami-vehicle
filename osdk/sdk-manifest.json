@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-vehicle-v1",
   "ontologyApiName": "cloudItonamiAppItonamiVehicle",
-  "ontologySha256": "b757d5c215f487e167110b8c7b3911fb6c8c825f416f31763c0641690e924367",
-  "ontologyMetadataSha256": "0cd4c8ff7b6e8c7bcd0b21aecc3e42c0a0fc4a4c5137ef1f7ba4b6ce4d56a6b0",
-  "sdkTreeSha256": "9c0a1d9a189b176366465b76ed4b3c04a0f91b306fb6a2d770e44970bd483553",
-  "fileCount": 19,
+  "ontologySha256": "a10bfb0877309ba96bb229d2ae324ebbc41ca1ec01be4bb38bbcc61aa2b4ad69",
+  "ontologyMetadataSha256": "d0ad36ac25f5ecb4bed4160a0d2d685a262a276c63eb09f37b0c1e38ddcecc19",
+  "sdkTreeSha256": "49cf229d47d1fadc5409aa3cc1aa283359bf03a186c7ede25951b34ed29a848d",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "a89a45fff78a8105e51997e3ed812a17aab813925d0bedf24b052d5b1ca32b5e"
+      "sha256": "c98031c29b60159323dedae23666cabe05d8fe3b3f3558722907ee3545ee7cfa"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/approveManufacturingPackage.ts",
-      "sha256": "c09156a72862a10d288d5e7a70a1efb8930c70aa418de099dee48b310454748e"
+      "sha256": "b49b7945cfd943145c65c15f5953e650fbcb22b22b7b26665d6bfb98ba74a627"
     },
     {
       "path": "sdk/ontology/actions/assignResponsibility.ts",
-      "sha256": "3aebc951e82e72d6018e22d47dda77ce38992bed2d018eb270b51abed790a1f9"
+      "sha256": "145981d8fcdad115c1a22fa1f11f36fa0ed7f841235e3bbd5eec59fd7143eea7"
     },
     {
       "path": "sdk/ontology/actions/deprecateFileFormat.ts",
-      "sha256": "a0af613f6399b424c9c61859707702a12a865d404b081581189f12d1b9ba8e9e"
+      "sha256": "8fec4ed07f7ba0ef9499d5e8e828d70e55e1203470910b632ea839673fcd2cf5"
     },
     {
       "path": "sdk/ontology/actions/registerPatentLinkage.ts",
-      "sha256": "3edc05a2d323c5d4b03615a6fe8041a07393fa794a1ff12100267f4a3be7f7bf"
+      "sha256": "6eedd642a40a67d95bbe83a04f9a8d82c755447cf2f417b1e89e73becfe54160"
     },
     {
       "path": "sdk/ontology/actions/updateComponentWeight.ts",
-      "sha256": "59820b7a9342d13dc20e9fea8eed216507a03cf00509bedcb800f55560c6b9bc"
+      "sha256": "d50fadeb7bdff8a56d0279939058328d3f5b1710127009222607ca06e37c702a"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "e51feadebda1faa01c74d329ec239ad8e70e8c637ca8b194f6f98ba7952c3914"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "d7e3c99db4fa938e00c102c4c735499ad1c00c5f5fa70248ba7688f3964349fe"
+      "sha256": "0cfc4b1ed2dfc1b684ff6cc925dacb2d22e226bf377369ef1d5fb8a2d65f9558"
     },
     {
       "path": "sdk/ontology/objects/AutomotiveFileFormatCatalog.ts",
-      "sha256": "2b9ba7c7cca5488be3a18aa0f86a21e94691cba13fcdfb91a77ccb462d819a51"
+      "sha256": "bf52f3dade0e6a7f8c4ef60d7530d9f1352ac741f9a89790e6791f2470b8822f"
     },
     {
       "path": "sdk/ontology/objects/ManufacturingProcess.ts",
-      "sha256": "00b0428303af67acfac5276ff6efbe6afb0923eccf224bcb1bdf6719b5d26ea0"
+      "sha256": "f705de2b9930eba268aa81c85175eed06dca469933ec891fd5882ca00502b7cb"
     },
     {
       "path": "sdk/ontology/objects/PatentLinkage.ts",
-      "sha256": "282c69ba6a9d6b3205c9f07a1728283dc70782fd80a8fc59da876bdc89dd0078"
+      "sha256": "abe25ea38a8ebc15f8c6cd643a3a1c138168bb01308764d988ca3cbb5ec8ec1b"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "d87bbdbffe523560b2e1c964455d2fe6cd8f8267597c1d33d922d484fe193713"
     },
     {
       "path": "sdk/ontology/objects/ResponsibilityAssignment.ts",
-      "sha256": "409e6984624702ee369edfb917fe55e92a850919f239753e58dff603f4b52177"
+      "sha256": "b1b6fd1eb76a66610eb28d0d739d53cc0e286478a361d02e8f515341a70fe1e5"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "d30e5b3216bdf3c6c23590d1392708cbb968c1f4d6e59683de9572713e7b1903"
     },
     {
       "path": "sdk/ontology/objects/VehicleComponent.ts",
-      "sha256": "c62dbf55d7810976cb86af8b26e0bbc3fba00204559150e2aab07ba1b5ade772"
+      "sha256": "aa9989145e1ebb8e5600c78bef3ba7ff814a63005ce8efa3aff50b9d6172eea4"
     },
     {
       "path": "sdk/ontology/objects/VehicleManufacturingPackage.ts",
-      "sha256": "c8b05cb1f24344139b58f14acffc307f5e5015fa18ef04b415bbb017f30b6b85"
+      "sha256": "fee48e31f0c89cb38c00c5f9f8a136a61230cc5cfe8df654f845f5b68d9fc2bb"
     },
     {
       "path": "sdk/ontology/queries.ts",

@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-vehicle")
   (:iri-base "https://itonami.cloud/ns/itonami-vehicle-manufacturing#")
-
-  (class :itonami-vehicle-manufacturing/VehicleManufacturingPackage
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-vehicle-manufacturing/DomainGovernedArtifact])
-    (:primary-key :itonami-vehicle-manufacturing/entityId)
-    (:required [:itonami-vehicle-manufacturing/entityId :itonami-vehicle-manufacturing/packageName :itonami-vehicle-manufacturing/vehicleModelCode :itonami-vehicle-manufacturing/manufacturingStandard :itonami-vehicle-manufacturing/isApproved])
-    (:invariant "A VehicleManufacturingPackage must have at least one associated VehicleComponent before approval.")
-    (:meaning "governance"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :itonami-vehicle-manufacturing/VehicleComponent
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-vehicle-manufacturing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-vehicle-manufacturing/entityId)
-    (:required [:itonami-vehicle-manufacturing/entityId :itonami-vehicle-manufacturing/componentName :itonami-vehicle-manufacturing/componentCategory :itonami-vehicle-manufacturing/materialGrade :itonami-vehicle-manufacturing/unitWeightKg :itonami-vehicle-manufacturing/isStandardPart])
-    (:invariant "Every ManufacturingProcess must have exactly one primary ResponsibilityAssignment at any point in its lifecycle.")
-    (:meaning "governance"))
+    (:required [:itonami-vehicle-manufacturing/entityId :itonami-vehicle-manufacturing/componentName :itonami-vehicle-manufacturing/weightGrams :itonami-vehicle-manufacturing/isPrototype :itonami-vehicle-manufacturing/lastModifiedAt])
+    (:invariant "weightGrams > 0")
+    (:meaning "Enforces that component weight values remain within physically plausible bounds and are non-negative."))
 
   (class :itonami-vehicle-manufacturing/ManufacturingProcess
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-vehicle-manufacturing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-vehicle-manufacturing/entityId)
-    (:required [:itonami-vehicle-manufacturing/entityId :itonami-vehicle-manufacturing/processName :itonami-vehicle-manufacturing/processStage :itonami-vehicle-manufacturing/estimatedDurationMinutes :itonami-vehicle-manufacturing/isAutomated :itonami-vehicle-manufacturing/lastExecutedAt])
-    (:invariant "A PatentLinkage must specify a valid jurisdictionCode before being linked to a manufacturing package.")
-    (:meaning "governance"))
-
-  (class :itonami-vehicle-manufacturing/ResponsibilityAssignment
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-vehicle-manufacturing/DomainGovernedArtifact])
-    (:primary-key :itonami-vehicle-manufacturing/entityId)
-    (:required [:itonami-vehicle-manufacturing/entityId :itonami-vehicle-manufacturing/assigneeName :itonami-vehicle-manufacturing/assignmentRole :itonami-vehicle-manufacturing/leiIdentifier :itonami-vehicle-manufacturing/isPrimaryAssignee :itonami-vehicle-manufacturing/assignedAt])
-    (:invariant "An AutomotiveFileFormatCatalog entry marked as deprecated must not be referenced by any active ManufacturingProcess.")
-    (:meaning "governance"))
+    (:required [:itonami-vehicle-manufacturing/entityId :itonami-vehicle-manufacturing/processName :itonami-vehicle-manufacturing/processStage :itonami-vehicle-manufacturing/estimatedDurationMinutes :itonami-vehicle-manufacturing/isAutomated :itonami-vehicle-manufacturing/lastUpdatedAt])
+    (:invariant "patentNumber matches pattern AND (isEnforced implies registeredAt is not null)")
+    (:meaning "Ensures that every patent linkage references a valid patent number format and that enforcement status is consistent with registration state."))
 
   (class :itonami-vehicle-manufacturing/PatentLinkage
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-vehicle-manufacturing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-vehicle-manufacturing/entityId)
-    (:required [:itonami-vehicle-manufacturing/entityId :itonami-vehicle-manufacturing/patentNumber :itonami-vehicle-manufacturing/patentTitle :itonami-vehicle-manufacturing/jurisdictionCode :itonami-vehicle-manufacturing/isGranted :itonami-vehicle-manufacturing/filingDate])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A linkage record connecting a manufacturing artifact to a patent or intellectual property reference."))
+    (:required [:itonami-vehicle-manufacturing/entityId :itonami-vehicle-manufacturing/patentNumber :itonami-vehicle-manufacturing/patentTitle :itonami-vehicle-manufacturing/linkageStrength :itonami-vehicle-manufacturing/isEnforced :itonami-vehicle-manufacturing/registeredAt])
+    (:invariant "authorityLevel >= 0 AND authorityLevel <= 5 AND (isActive implies authorityLevel > 0)")
+    (:meaning "Guarantees that authority levels are within the defined range and that inactive assignments do not retain elevated authority."))
+
+  (class :itonami-vehicle-manufacturing/ResponsibilityAssignment
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-vehicle-manufacturing/entityId)
+    (:required [:itonami-vehicle-manufacturing/entityId :itonami-vehicle-manufacturing/assigneeName :itonami-vehicle-manufacturing/assignmentRole :itonami-vehicle-manufacturing/authorityLevel :itonami-vehicle-manufacturing/isActive :itonami-vehicle-manufacturing/assignedAt])
+    (:invariant "isApproved implies (validationDigest is not null AND approvedAt is not null)")
+    (:meaning "Enforces that a manufacturing package cannot be marked approved without a valid validation digest and that approval is timestamped."))
 
   (class :itonami-vehicle-manufacturing/AutomotiveFileFormatCatalog
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-vehicle-manufacturing/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-vehicle-manufacturing/entityId)
-    (:required [:itonami-vehicle-manufacturing/entityId :itonami-vehicle-manufacturing/formatName :itonami-vehicle-manufacturing/formatExtension :itonami-vehicle-manufacturing/formatVersion :itonami-vehicle-manufacturing/isDeprecated :itonami-vehicle-manufacturing/catalogedAt])
+    (:required [:itonami-vehicle-manufacturing/entityId :itonami-vehicle-manufacturing/formatName :itonami-vehicle-manufacturing/formatExtension :itonami-vehicle-manufacturing/isDeprecated :itonami-vehicle-manufacturing/deprecationDate :itonami-vehicle-manufacturing/compatibilityScore])
+    (:invariant "isDeprecated implies (deprecationDate is not null AND compatibilityScore == 0.0)")
+    (:meaning "Ensures that deprecated file formats have a recorded deprecation date and that compatibility scores are zeroed upon deprecation."))
+
+  (class :itonami-vehicle-manufacturing/VehicleManufacturingPackage
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-vehicle-manufacturing/entityId)
+    (:required [:itonami-vehicle-manufacturing/entityId :itonami-vehicle-manufacturing/packageName :itonami-vehicle-manufacturing/packageVersion :itonami-vehicle-manufacturing/isApproved :itonami-vehicle-manufacturing/approvedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A catalog entry describing supported automotive file formats used in manufacturing data exchange."))
+    (:meaning "A composite package bundling components, processes, and approvals for a vehicle manufacturing run."))
+
+  (relation :itonami-vehicle-manufacturing/componentBelongsToProcess
+    (:from :itonami-vehicle-manufacturing/VehicleComponent)
+    (:to :itonami-vehicle-manufacturing/ManufacturingProcess)
+    (:foreign-key :itonami-vehicle-manufacturing/entityId))
+
+  (relation :itonami-vehicle-manufacturing/processHasPatentLinkage
+    (:from :itonami-vehicle-manufacturing/ManufacturingProcess)
+    (:to :itonami-vehicle-manufacturing/PatentLinkage)
+    (:foreign-key :itonami-vehicle-manufacturing/entityId))
+
+  (relation :itonami-vehicle-manufacturing/processHasResponsibility
+    (:from :itonami-vehicle-manufacturing/ManufacturingProcess)
+    (:to :itonami-vehicle-manufacturing/ResponsibilityAssignment)
+    (:foreign-key :itonami-vehicle-manufacturing/entityId))
 
   (relation :itonami-vehicle-manufacturing/packageContainsComponent
     (:from :itonami-vehicle-manufacturing/VehicleManufacturingPackage)
     (:to :itonami-vehicle-manufacturing/VehicleComponent)
     (:foreign-key :itonami-vehicle-manufacturing/entityId))
 
-  (relation :itonami-vehicle-manufacturing/processAssignedToResponsibility
-    (:from :itonami-vehicle-manufacturing/ManufacturingProcess)
-    (:to :itonami-vehicle-manufacturing/ResponsibilityAssignment)
+  (relation :itonami-vehicle-manufacturing/packageUsesFileFormat
+    (:from :itonami-vehicle-manufacturing/VehicleManufacturingPackage)
+    (:to :itonami-vehicle-manufacturing/AutomotiveFileFormatCatalog)
     (:foreign-key :itonami-vehicle-manufacturing/entityId))
 
-  (relation :itonami-vehicle-manufacturing/componentReferencedByProcess
+  (cross-relation :itonami-vehicle-manufacturing/itonamiVehicleManufacturingToRepositoryAnchor
     (:from :itonami-vehicle-manufacturing/VehicleComponent)
-    (:to :itonami-vehicle-manufacturing/ManufacturingProcess)
-    (:foreign-key :itonami-vehicle-manufacturing/entityId))
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-vehicle-manufacturing/repositoryAnchorId))
 
-  (relation :itonami-vehicle-manufacturing/patentLinkedToPackage
-    (:from :itonami-vehicle-manufacturing/PatentLinkage)
-    (:to :itonami-vehicle-manufacturing/VehicleManufacturingPackage)
-    (:foreign-key :itonami-vehicle-manufacturing/entityId))
-
-  (relation :itonami-vehicle-manufacturing/formatUsedByProcess
-    (:from :itonami-vehicle-manufacturing/AutomotiveFileFormatCatalog)
-    (:to :itonami-vehicle-manufacturing/ManufacturingProcess)
-    (:foreign-key :itonami-vehicle-manufacturing/entityId))
+  (cross-relation :itonami-vehicle-manufacturing/itonamiVehicleManufacturingToCanonicalParent
+    (:from :itonami-vehicle-manufacturing/VehicleComponent)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-vehicle-manufacturing/canonicalTargetId))
 
   (action :itonami-vehicle-manufacturing/approve-manufacturing-package
     (:target :itonami-vehicle-manufacturing/VehicleManufacturingPackage)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a vehicle manufacturing package as approved after review completion."))
+    (:meaning "Approves a vehicle manufacturing package for production, setting the isApproved flag and recording the approval timestamp."))
 
   (action :itonami-vehicle-manufacturing/assign-responsibility
     (:target :itonami-vehicle-manufacturing/ResponsibilityAssignment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates or updates a responsibility assignment linking an entity to a manufacturing process or component."))
-
-  (action :itonami-vehicle-manufacturing/register-patent-linkage
-    (:target :itonami-vehicle-manufacturing/PatentLinkage)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Registers a new patent or IP linkage against a manufacturing artifact."))
+    (:meaning "Creates or updates a responsibility assignment linking a responsible party to a manufacturing process."))
 
   (action :itonami-vehicle-manufacturing/deprecate-file-format
     (:target :itonami-vehicle-manufacturing/AutomotiveFileFormatCatalog)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Flags an automotive file format entry as deprecated in the catalog."))
+    (:meaning "Marks an automotive file format as deprecated and records the deprecation date."))
+
+  (action :itonami-vehicle-manufacturing/register-patent-linkage
+    (:target :itonami-vehicle-manufacturing/PatentLinkage)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new patent-to-component or patent-to-process linkage with computed linkage strength."))
 
   (action :itonami-vehicle-manufacturing/update-component-weight
     (:target :itonami-vehicle-manufacturing/VehicleComponent)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the unit weight specification for a vehicle component."))
+    (:meaning "Updates the weight specification of a vehicle component and records the modification timestamp."))
 
 )

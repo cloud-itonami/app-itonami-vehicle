@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerPatentLinkage {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,28 +41,28 @@ export namespace registerPatentLinkage {
       nullable: false;
       type: 'string';
     };
-    filingDate: {
-      displayName: 'FilingDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isGranted: {
-      displayName: 'IsGranted';
+    isEnforced: {
+      displayName: 'IsEnforced';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    jurisdictionCode: {
-      displayName: 'JurisdictionCode';
+    linkageStrength: {
+      displayName: 'LinkageStrength';
       multiplicity: false;
       nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     patentNumber: {
@@ -69,6 +75,18 @@ export namespace registerPatentLinkage {
       displayName: 'PatentTitle';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +104,11 @@ export namespace registerPatentLinkage {
   };
 
   /**
-   * Registers a new patent or IP linkage against a manufacturing artifact.
+   * Registers a new patent-to-component or patent-to-process linkage with computed linkage strength.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,17 +117,21 @@ export namespace registerPatentLinkage {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly filingDate?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isGranted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isEnforced?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly jurisdictionCode: ActionParam.PrimitiveType<'string'>;
+    readonly linkageStrength: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly patentNumber: ActionParam.PrimitiveType<'string'>;
 
     readonly patentTitle: ActionParam.PrimitiveType<'string'>;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace registerPatentLinkage {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new patent or IP linkage against a manufacturing artifact.
+     * Registers a new patent-to-component or patent-to-process linkage with computed linkage strength.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerPatentLinkage.Params,
@@ -132,29 +156,32 @@ export namespace registerPatentLinkage {
 }
 
 /**
- * Registers a new patent or IP linkage against a manufacturing artifact.
+ * Registers a new patent-to-component or patent-to-process linkage with computed linkage strength.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [filingDate]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isGranted]
- * @param {ActionParam.PrimitiveType<"string">} jurisdictionCode
+ * @param {ActionParam.PrimitiveType<"boolean">} [isEnforced]
+ * @param {ActionParam.PrimitiveType<"double">} linkageStrength
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} patentNumber
  * @param {ActionParam.PrimitiveType<"string">} patentTitle
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerPatentLinkage extends ActionDefinition<registerPatentLinkage.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerPatentLinkage';
-    description: 'Registers a new patent or IP linkage against a manufacturing artifact.';
+    description: 'Registers a new patent-to-component or patent-to-process linkage with computed linkage strength.';
     displayName: 'Register Patent Linkage';
     modifiedEntities: {
       PatentLinkage: {

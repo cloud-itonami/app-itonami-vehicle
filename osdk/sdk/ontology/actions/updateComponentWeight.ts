@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateComponentWeight {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    componentCategory: {
-      displayName: 'ComponentCategory';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     componentName: {
@@ -53,23 +53,29 @@ export namespace updateComponentWeight {
       nullable: false;
       type: 'string';
     };
-    isStandardPart: {
-      displayName: 'IsStandardPart';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    materialGrade: {
-      displayName: 'MaterialGrade';
+    isPrototype: {
+      displayName: 'IsPrototype';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'boolean';
     };
-    unitWeightKg: {
-      displayName: 'UnitWeightKg';
+    lastModifiedAt: {
+      displayName: 'LastModifiedAt';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,13 +89,19 @@ export namespace updateComponentWeight {
       nullable: false;
       type: 'string';
     };
+    weightGrams: {
+      displayName: 'WeightGrams';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
   };
 
   /**
-   * Updates the unit weight specification for a vehicle component.
+   * Updates the weight specification of a vehicle component and records the modification timestamp.
    */
   export interface Params {
-    readonly componentCategory: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly componentName: ActionParam.PrimitiveType<'string'>;
 
@@ -103,21 +115,25 @@ export namespace updateComponentWeight {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isStandardPart?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPrototype: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly materialGrade: ActionParam.PrimitiveType<'string'>;
+    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly unitWeightKg?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly weightGrams: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the unit weight specification for a vehicle component.
+     * Updates the weight specification of a vehicle component and records the modification timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateComponentWeight.Params,
@@ -132,29 +148,31 @@ export namespace updateComponentWeight {
 }
 
 /**
- * Updates the unit weight specification for a vehicle component.
+ * Updates the weight specification of a vehicle component and records the modification timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} componentCategory
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} componentName
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isStandardPart]
- * @param {ActionParam.PrimitiveType<"string">} materialGrade
- * @param {ActionParam.PrimitiveType<"double">} [unitWeightKg]
+ * @param {ActionParam.PrimitiveType<"boolean">} isPrototype
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"double">} weightGrams
  */
 export interface updateComponentWeight extends ActionDefinition<updateComponentWeight.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateComponentWeight';
-    description: 'Updates the unit weight specification for a vehicle component.';
+    description: 'Updates the weight specification of a vehicle component and records the modification timestamp.';
     displayName: 'Update Component Weight';
     modifiedEntities: {
       VehicleComponent: {

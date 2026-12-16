@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { VehicleComponent } from './VehicleComponent.js';
-import type { PatentLinkage } from './PatentLinkage.js';
+import type { AutomotiveFileFormatCatalog } from './AutomotiveFileFormatCatalog.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +18,39 @@ import type {
 
 export namespace VehicleManufacturingPackage {
   export type PropertyKeys =
+    | 'approvedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isApproved'
-    | 'manufacturingStandard'
+    | 'ontologyVerificationState'
     | 'packageName'
+    | 'packageVersion'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'vehicleModelCode';
+    | 'validationDigest';
 
   export interface Links {
     readonly components: VehicleComponent.ObjectSet;
-    readonly patentLinkage: $SingleLinkAccessor<PatentLinkage>;
+    readonly fileFormats: AutomotiveFileFormatCatalog.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovedAt'
+     */
+    readonly approvedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,15 +90,27 @@ export namespace VehicleManufacturingPackage {
     /**
      *   property status: active
      *
-     *   display name: 'ManufacturingStandard'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly manufacturingStandard: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PackageName'
      */
     readonly packageName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PackageVersion'
+     */
+    readonly packageVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,12 +123,6 @@ export namespace VehicleManufacturingPackage {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VehicleModelCode'
-     */
-    readonly vehicleModelCode: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +153,7 @@ export interface VehicleManufacturingPackage extends $ObjectTypeDefinition {
     strictProps: VehicleManufacturingPackage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'VehicleManufacturingPackage';
-    description: 'A top-level manufacturing package defining the complete build specification for a vehicle model or variant.';
+    description: 'A composite package bundling components, processes, and approvals for a vehicle manufacturing run.';
     displayName: 'Vehicle Manufacturing Package';
     icon: {
       type: 'blueprint';
@@ -141,19 +162,31 @@ export interface VehicleManufacturingPackage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       components: $ObjectMetadata.Link<VehicleComponent, true>;
-      patentLinkage: $ObjectMetadata.Link<PatentLinkage, false>;
+      fileFormats: $ObjectMetadata.Link<AutomotiveFileFormatCatalog, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovedAt'
+       */
+      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +226,27 @@ export interface VehicleManufacturingPackage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ManufacturingStandard'
+       *   display name: 'OntologyVerificationState'
        */
-      manufacturingStandard: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PackageName'
        */
       packageName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PackageVersion'
+       */
+      packageVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,12 +259,6 @@ export interface VehicleManufacturingPackage extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VehicleModelCode'
-       */
-      vehicleModelCode: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.VehicleManufacturingPackage';
     status: 'ACTIVE';

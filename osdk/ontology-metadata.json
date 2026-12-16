@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-manufacturing-package": {
       "apiName": "approve-manufacturing-package",
-      "description": "Marks a vehicle manufacturing package as approved after review completion.",
+      "description": "Approves a vehicle manufacturing package for production, setting the isApproved flag and recording the approval timestamp.",
       "displayName": "Approve Manufacturing Package",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "approvedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ApprovedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -106,16 +124,16 @@
           },
           "description": "",
           "displayName": "IsApproved",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "manufacturingStandard": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ManufacturingStandard",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "packageName": {
@@ -125,6 +143,24 @@
           "description": "",
           "displayName": "PackageName",
           "required": true,
+          "typeClasses": []
+        },
+        "packageVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PackageVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -144,15 +180,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "vehicleModelCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VehicleModelCode",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.approve-manufacturing-package",
@@ -160,7 +187,7 @@
     },
     "assign-responsibility": {
       "apiName": "assign-responsibility",
-      "description": "Creates or updates a responsibility assignment linking an entity to a manufacturing process or component.",
+      "description": "Creates or updates a responsibility assignment linking a responsible party to a manufacturing process.",
       "displayName": "Assign Responsibility",
       "operations": [
         {
@@ -194,6 +221,24 @@
           "description": "",
           "displayName": "AssignmentRole",
           "required": true,
+          "typeClasses": []
+        },
+        "authorityLevel": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "AuthorityLevel",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -285,22 +330,31 @@
             }
           }
         },
-        "isPrimaryAssignee": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPrimaryAssignee",
+          "displayName": "IsActive",
           "required": false,
           "typeClasses": []
         },
-        "leiIdentifier": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LeiIdentifier",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -327,7 +381,7 @@
     },
     "deprecate-file-format": {
       "apiName": "deprecate-file-format",
-      "description": "Flags an automotive file format entry as deprecated in the catalog.",
+      "description": "Marks an automotive file format as deprecated and records the deprecation date.",
       "displayName": "Deprecate File Format",
       "operations": [
         {
@@ -336,12 +390,21 @@
         }
       ],
       "parameters": {
-        "catalogedAt": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CatalogedAt",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "compatibilityScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CompatibilityScore",
           "required": false,
           "typeClasses": []
         },
@@ -352,6 +415,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "deprecationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeprecationDate",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -417,15 +489,6 @@
           "required": true,
           "typeClasses": []
         },
-        "formatVersion": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "FormatVersion",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -467,6 +530,24 @@
           },
           "description": "",
           "displayName": "IsDeprecated",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -494,7 +575,7 @@
     },
     "register-patent-linkage": {
       "apiName": "register-patent-linkage",
-      "description": "Registers a new patent or IP linkage against a manufacturing artifact.",
+      "description": "Registers a new patent-to-component or patent-to-process linkage with computed linkage strength.",
       "displayName": "Register Patent Linkage",
       "operations": [
         {
@@ -503,6 +584,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -557,15 +647,6 @@
             }
           }
         },
-        "filingDate": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "FilingDate",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -601,22 +682,31 @@
             }
           }
         },
-        "isGranted": {
+        "isEnforced": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsGranted",
+          "displayName": "IsEnforced",
           "required": false,
           "typeClasses": []
         },
-        "jurisdictionCode": {
+        "linkageStrength": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "LinkageStrength",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JurisdictionCode",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "patentNumber": {
@@ -635,6 +725,24 @@
           "description": "",
           "displayName": "PatentTitle",
           "required": true,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,7 +769,7 @@
     },
     "update-component-weight": {
       "apiName": "update-component-weight",
-      "description": "Updates the unit weight specification for a vehicle component.",
+      "description": "Updates the weight specification of a vehicle component and records the modification timestamp.",
       "displayName": "Update Component Weight",
       "operations": [
         {
@@ -670,13 +778,13 @@
         }
       ],
       "parameters": {
-        "componentCategory": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ComponentCategory",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "componentName": {
@@ -777,30 +885,39 @@
             }
           }
         },
-        "isStandardPart": {
+        "isPrototype": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsStandardPart",
+          "displayName": "IsPrototype",
+          "required": true,
+          "typeClasses": []
+        },
+        "lastModifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastModifiedAt",
           "required": false,
           "typeClasses": []
         },
-        "materialGrade": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MaterialGrade",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "unitWeightKg": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "UnitWeightKg",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -821,6 +938,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "weightGrams": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "WeightGrams",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.update-component-weight",
@@ -829,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-vehicle under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AutomotiveFileFormatCatalog": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,11 +1066,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "usedByProcesses",
-          "cardinality": "MANY",
-          "displayName": "usedByProcesses",
-          "linkTypeRid": "ri.AutomotiveFileFormatCatalog.format-used-by-process.ManufacturingProcess",
-          "objectTypeApiName": "ManufacturingProcess",
+          "apiName": "package",
+          "cardinality": "ONE",
+          "displayName": "package",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.VehicleManufacturingPackage.package-uses-file-format.AutomotiveFileFormatCatalog",
+          "objectTypeApiName": "VehicleManufacturingPackage",
           "status": "ACTIVE"
         }
       ],
@@ -970,12 +1089,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "catalogedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CatalogedAt",
-            "rid": "ri.AutomotiveFileFormatCatalog.catalogedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AutomotiveFileFormatCatalog.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compatibilityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CompatibilityScore",
+            "rid": "ri.AutomotiveFileFormatCatalog.compatibilityScore",
             "status": {
               "type": "active"
             },
@@ -988,6 +1119,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.AutomotiveFileFormatCatalog.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "deprecationDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeprecationDate",
+            "rid": "ri.AutomotiveFileFormatCatalog.deprecationDate",
             "status": {
               "type": "active"
             },
@@ -1054,18 +1197,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "formatVersion": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "FormatVersion",
-            "rid": "ri.AutomotiveFileFormatCatalog.formatVersion",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1084,6 +1215,30 @@
             },
             "displayName": "IsDeprecated",
             "rid": "ri.AutomotiveFileFormatCatalog.isDeprecated",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AutomotiveFileFormatCatalog.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AutomotiveFileFormatCatalog.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1124,7 +1279,7 @@
     "ManufacturingProcess": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1133,29 +1288,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "responsibilityAssignments",
-          "cardinality": "MANY",
-          "displayName": "responsibilityAssignments",
-          "linkTypeRid": "ri.ManufacturingProcess.process-assigned-to-responsibility.ResponsibilityAssignment",
-          "objectTypeApiName": "ResponsibilityAssignment",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "component",
+          "apiName": "components",
           "cardinality": "ONE",
-          "displayName": "component",
+          "displayName": "components",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.VehicleComponent.component-referenced-by-process.ManufacturingProcess",
+          "linkTypeRid": "ri.VehicleComponent.component-belongs-to-process.ManufacturingProcess",
           "objectTypeApiName": "VehicleComponent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "formatCatalogEntry",
-          "cardinality": "ONE",
-          "displayName": "formatCatalogEntry",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AutomotiveFileFormatCatalog.format-used-by-process.ManufacturingProcess",
-          "objectTypeApiName": "AutomotiveFileFormatCatalog",
+          "apiName": "patentLinkages",
+          "cardinality": "MANY",
+          "displayName": "patentLinkages",
+          "linkTypeRid": "ri.ManufacturingProcess.process-has-patent-linkage.PatentLinkage",
+          "objectTypeApiName": "PatentLinkage",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "responsibilityAssignments",
+          "cardinality": "MANY",
+          "displayName": "responsibilityAssignments",
+          "linkTypeRid": "ri.ManufacturingProcess.process-has-responsibility.ResponsibilityAssignment",
+          "objectTypeApiName": "ResponsibilityAssignment",
           "status": "ACTIVE"
         }
       ],
@@ -1163,7 +1317,7 @@
         "aliases": [],
         "apiName": "ManufacturingProcess",
         "datasources": [],
-        "description": "An intermediate or final manufacturing process step within the production workflow.",
+        "description": "A defined manufacturing process step or workflow applied to vehicle components.",
         "displayName": "Manufacturing Process",
         "icon": {
           "color": "#2D72D2",
@@ -1173,6 +1327,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ManufacturingProcess.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1257,12 +1423,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastExecutedAt": {
+          "lastUpdatedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastExecutedAt",
-            "rid": "ri.ManufacturingProcess.lastExecutedAt",
+            "displayName": "LastUpdatedAt",
+            "rid": "ri.ManufacturingProcess.lastUpdatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ManufacturingProcess.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1287,6 +1465,18 @@
             },
             "displayName": "ProcessStage",
             "rid": "ri.ManufacturingProcess.processStage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ManufacturingProcess.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1327,7 +1517,7 @@
     "PatentLinkage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1336,11 +1526,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "linkedPackages",
-          "cardinality": "MANY",
-          "displayName": "linkedPackages",
-          "linkTypeRid": "ri.PatentLinkage.patent-linked-to-package.VehicleManufacturingPackage",
-          "objectTypeApiName": "VehicleManufacturingPackage",
+          "apiName": "process",
+          "cardinality": "ONE",
+          "displayName": "process",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ManufacturingProcess.process-has-patent-linkage.PatentLinkage",
+          "objectTypeApiName": "ManufacturingProcess",
           "status": "ACTIVE"
         }
       ],
@@ -1348,7 +1539,7 @@
         "aliases": [],
         "apiName": "PatentLinkage",
         "datasources": [],
-        "description": "A linkage record connecting a manufacturing artifact to a patent or intellectual property reference.",
+        "description": "A linkage record connecting a vehicle component or process to an associated patent.",
         "displayName": "Patent Linkage",
         "icon": {
           "color": "#2D72D2",
@@ -1358,6 +1549,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PatentLinkage.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1406,18 +1609,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "filingDate": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "FilingDate",
-            "rid": "ri.PatentLinkage.filingDate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1430,24 +1621,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isGranted": {
+          "isEnforced": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsGranted",
-            "rid": "ri.PatentLinkage.isGranted",
+            "displayName": "IsEnforced",
+            "rid": "ri.PatentLinkage.isEnforced",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jurisdictionCode": {
+          "linkageStrength": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "LinkageStrength",
+            "rid": "ri.PatentLinkage.linkageStrength",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JurisdictionCode",
-            "rid": "ri.PatentLinkage.jurisdictionCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PatentLinkage.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1472,6 +1675,30 @@
             },
             "displayName": "PatentTitle",
             "rid": "ri.PatentLinkage.patentTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.PatentLinkage.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PatentLinkage.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1512,7 +1739,7 @@
     "ResponsibilityAssignment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1525,7 +1752,7 @@
           "cardinality": "ONE",
           "displayName": "process",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ManufacturingProcess.process-assigned-to-responsibility.ResponsibilityAssignment",
+          "linkTypeRid": "ri.ManufacturingProcess.process-has-responsibility.ResponsibilityAssignment",
           "objectTypeApiName": "ManufacturingProcess",
           "status": "ACTIVE"
         }
@@ -1534,7 +1761,7 @@
         "aliases": [],
         "apiName": "ResponsibilityAssignment",
         "datasources": [],
-        "description": "A node in the responsibility assignment graph linking a process or component to an accountable entity.",
+        "description": "An assignment record mapping a responsible party to a manufacturing process or component.",
         "displayName": "Responsibility Assignment",
         "icon": {
           "color": "#2D72D2",
@@ -1574,6 +1801,30 @@
             },
             "displayName": "AssignmentRole",
             "rid": "ri.ResponsibilityAssignment.assignmentRole",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "authorityLevel": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "AuthorityLevel",
+            "rid": "ri.ResponsibilityAssignment.authorityLevel",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResponsibilityAssignment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1640,24 +1891,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPrimaryAssignee": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPrimaryAssignee",
-            "rid": "ri.ResponsibilityAssignment.isPrimaryAssignee",
+            "displayName": "IsActive",
+            "rid": "ri.ResponsibilityAssignment.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "leiIdentifier": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "LeiIdentifier",
-            "rid": "ri.ResponsibilityAssignment.leiIdentifier",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResponsibilityAssignment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResponsibilityAssignment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1698,7 +1961,7 @@
     "VehicleComponent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1707,20 +1970,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentPackage",
+          "apiName": "processes",
+          "cardinality": "MANY",
+          "displayName": "processes",
+          "linkTypeRid": "ri.VehicleComponent.component-belongs-to-process.ManufacturingProcess",
+          "objectTypeApiName": "ManufacturingProcess",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "package",
           "cardinality": "ONE",
-          "displayName": "parentPackage",
+          "displayName": "package",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.VehicleManufacturingPackage.package-contains-component.VehicleComponent",
           "objectTypeApiName": "VehicleManufacturingPackage",
           "status": "ACTIVE"
         },
         {
-          "apiName": "referencingProcesses",
-          "cardinality": "MANY",
-          "displayName": "referencingProcesses",
-          "linkTypeRid": "ri.VehicleComponent.component-referenced-by-process.ManufacturingProcess",
-          "objectTypeApiName": "ManufacturingProcess",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-vehicle-manufacturing-to-repository-anchor.VehicleComponent",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-vehicle-manufacturing-to-canonical-parent.VehicleComponent",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1728,7 +2009,7 @@
         "aliases": [],
         "apiName": "VehicleComponent",
         "datasources": [],
-        "description": "An individual component or subassembly referenced within a manufacturing package.",
+        "description": "A physical automotive component tracked through its manufacturing lifecycle.",
         "displayName": "Vehicle Component",
         "icon": {
           "color": "#2D72D2",
@@ -1738,12 +2019,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "componentCategory": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComponentCategory",
-            "rid": "ri.VehicleComponent.componentCategory",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VehicleComponent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1822,36 +2103,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isStandardPart": {
+          "isPrototype": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsStandardPart",
-            "rid": "ri.VehicleComponent.isStandardPart",
+            "displayName": "IsPrototype",
+            "rid": "ri.VehicleComponent.isPrototype",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "materialGrade": {
+          "lastModifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastModifiedAt",
+            "rid": "ri.VehicleComponent.lastModifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MaterialGrade",
-            "rid": "ri.VehicleComponent.materialGrade",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VehicleComponent.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unitWeightKg": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "UnitWeightKg",
-            "rid": "ri.VehicleComponent.unitWeightKg",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VehicleComponent.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1881,6 +2174,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "weightGrams": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "WeightGrams",
+            "rid": "ri.VehicleComponent.weightGrams",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.VehicleComponent",
@@ -1892,7 +2197,7 @@
     "VehicleManufacturingPackage": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1909,12 +2214,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "patentLinkage",
-          "cardinality": "ONE",
-          "displayName": "patentLinkage",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PatentLinkage.patent-linked-to-package.VehicleManufacturingPackage",
-          "objectTypeApiName": "PatentLinkage",
+          "apiName": "fileFormats",
+          "cardinality": "MANY",
+          "displayName": "fileFormats",
+          "linkTypeRid": "ri.VehicleManufacturingPackage.package-uses-file-format.AutomotiveFileFormatCatalog",
+          "objectTypeApiName": "AutomotiveFileFormatCatalog",
           "status": "ACTIVE"
         }
       ],
@@ -1922,7 +2226,7 @@
         "aliases": [],
         "apiName": "VehicleManufacturingPackage",
         "datasources": [],
-        "description": "A top-level manufacturing package defining the complete build specification for a vehicle model or variant.",
+        "description": "A composite package bundling components, processes, and approvals for a vehicle manufacturing run.",
         "displayName": "Vehicle Manufacturing Package",
         "icon": {
           "color": "#2D72D2",
@@ -1932,6 +2236,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "approvedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ApprovedAt",
+            "rid": "ri.VehicleManufacturingPackage.approvedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.VehicleManufacturingPackage.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2004,12 +2332,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "manufacturingStandard": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ManufacturingStandard",
-            "rid": "ri.VehicleManufacturingPackage.manufacturingStandard",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.VehicleManufacturingPackage.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2022,6 +2350,30 @@
             },
             "displayName": "PackageName",
             "rid": "ri.VehicleManufacturingPackage.packageName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "packageVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PackageVersion",
+            "rid": "ri.VehicleManufacturingPackage.packageVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.VehicleManufacturingPackage.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2051,18 +2403,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "vehicleModelCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VehicleModelCode",
-            "rid": "ri.VehicleManufacturingPackage.vehicleModelCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.VehicleManufacturingPackage",
@@ -2070,54 +2410,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiVehicleManufacturingGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiVehicleManufacturingGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-vehicle-manufacturing-to-repository-anchor.VehicleComponent",
+          "objectTypeApiName": "VehicleComponent",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiVehicleManufacturingDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiVehicleManufacturingDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-vehicle-manufacturing-to-canonical-parent.VehicleComponent",
+          "objectTypeApiName": "VehicleComponent",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiVehicle",
-    "description": "Ontology for automotive manufacturing packages, vehicle components, manufacturing processes, and responsibility assignment graphs within the Itonami vehicle platform.",
+    "description": "Governed ontology for automotive component manufacturing, patent linkage, and responsibility assignment within the Itonami vehicle production platform.",
     "displayName": "Itonami Vehicle Manufacturing Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-vehicle-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

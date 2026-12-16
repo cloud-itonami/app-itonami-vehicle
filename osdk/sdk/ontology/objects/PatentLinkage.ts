@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { VehicleManufacturingPackage } from './VehicleManufacturingPackage.js';
+import type { ManufacturingProcess } from './ManufacturingProcess.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,24 +17,33 @@ import type {
 
 export namespace PatentLinkage {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'filingDate'
     | 'governanceStatus'
-    | 'isGranted'
-    | 'jurisdictionCode'
+    | 'isEnforced'
+    | 'linkageStrength'
+    | 'ontologyVerificationState'
     | 'patentNumber'
     | 'patentTitle'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly linkedPackages: VehicleManufacturingPackage.ObjectSet;
+    readonly process: $SingleLinkAccessor<ManufacturingProcess>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,27 +71,27 @@ export namespace PatentLinkage {
     /**
      *   property status: active
      *
-     *   display name: 'FilingDate'
-     */
-    readonly filingDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsGranted'
+     *   display name: 'IsEnforced'
      */
-    readonly isGranted: $PropType['boolean'] | undefined;
+    readonly isEnforced: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'LinkageStrength'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly linkageStrength: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,6 +104,18 @@ export namespace PatentLinkage {
      *   display name: 'PatentTitle'
      */
     readonly patentTitle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface PatentLinkage extends $ObjectTypeDefinition {
     strictProps: PatentLinkage.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PatentLinkage';
-    description: 'A linkage record connecting a manufacturing artifact to a patent or intellectual property reference.';
+    description: 'A linkage record connecting a vehicle component or process to an associated patent.';
     displayName: 'Patent Linkage';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface PatentLinkage extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      linkedPackages: $ObjectMetadata.Link<VehicleManufacturingPackage, true>;
+      process: $ObjectMetadata.Link<ManufacturingProcess, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,27 +212,27 @@ export interface PatentLinkage extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FilingDate'
-       */
-      filingDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsGranted'
+       *   display name: 'IsEnforced'
        */
-      isGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'LinkageStrength'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      linkageStrength: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +245,18 @@ export interface PatentLinkage extends $ObjectTypeDefinition {
        *   display name: 'PatentTitle'
        */
       patentTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

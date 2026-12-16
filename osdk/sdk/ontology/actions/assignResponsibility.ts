@@ -29,6 +29,18 @@ export namespace assignResponsibility {
       nullable: false;
       type: 'string';
     };
+    authorityLevel: {
+      displayName: 'AuthorityLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,16 +71,22 @@ export namespace assignResponsibility {
       nullable: false;
       type: 'string';
     };
-    isPrimaryAssignee: {
-      displayName: 'IsPrimaryAssignee';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    leiIdentifier: {
-      displayName: 'LeiIdentifier';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,7 +104,7 @@ export namespace assignResponsibility {
   };
 
   /**
-   * Creates or updates a responsibility assignment linking an entity to a manufacturing process or component.
+   * Creates or updates a responsibility assignment linking a responsible party to a manufacturing process.
    */
   export interface Params {
     readonly assignedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
@@ -94,6 +112,10 @@ export namespace assignResponsibility {
     readonly assigneeName: ActionParam.PrimitiveType<'string'>;
 
     readonly assignmentRole: ActionParam.PrimitiveType<'string'>;
+
+    readonly authorityLevel: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +127,11 @@ export namespace assignResponsibility {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPrimaryAssignee?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly leiIdentifier: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace assignResponsibility {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates or updates a responsibility assignment linking an entity to a manufacturing process or component.
+     * Creates or updates a responsibility assignment linking a responsible party to a manufacturing process.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignResponsibility.Params,
@@ -132,7 +156,7 @@ export namespace assignResponsibility {
 }
 
 /**
- * Creates or updates a responsibility assignment linking an entity to a manufacturing process or component.
+ * Creates or updates a responsibility assignment linking a responsible party to a manufacturing process.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -141,20 +165,23 @@ export namespace assignResponsibility {
  * @param {ActionParam.PrimitiveType<"timestamp">} [assignedAt]
  * @param {ActionParam.PrimitiveType<"string">} assigneeName
  * @param {ActionParam.PrimitiveType<"string">} assignmentRole
+ * @param {ActionParam.PrimitiveType<"integer">} authorityLevel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPrimaryAssignee]
- * @param {ActionParam.PrimitiveType<"string">} leiIdentifier
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assignResponsibility extends ActionDefinition<assignResponsibility.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignResponsibility';
-    description: 'Creates or updates a responsibility assignment linking an entity to a manufacturing process or component.';
+    description: 'Creates or updates a responsibility assignment linking a responsible party to a manufacturing process.';
     displayName: 'Assign Responsibility';
     modifiedEntities: {
       ResponsibilityAssignment: {

@@ -20,13 +20,16 @@ export namespace ResponsibilityAssignment {
     | 'assignedAt'
     | 'assigneeName'
     | 'assignmentRole'
+    | 'authorityLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPrimaryAssignee'
-    | 'leiIdentifier'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -53,6 +56,18 @@ export namespace ResponsibilityAssignment {
      *   display name: 'AssignmentRole'
      */
     readonly assignmentRole: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'AuthorityLevel'
+     */
+    readonly authorityLevel: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +101,21 @@ export namespace ResponsibilityAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'IsPrimaryAssignee'
+     *   display name: 'IsActive'
      */
-    readonly isPrimaryAssignee: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LeiIdentifier'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly leiIdentifier: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface ResponsibilityAssignment extends $ObjectTypeDefinition {
     strictProps: ResponsibilityAssignment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResponsibilityAssignment';
-    description: 'A node in the responsibility assignment graph linking a process or component to an accountable entity.';
+    description: 'An assignment record mapping a responsible party to a manufacturing process or component.';
     displayName: 'Responsibility Assignment';
     icon: {
       type: 'blueprint';
@@ -146,10 +167,10 @@ export interface ResponsibilityAssignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       process: $ObjectMetadata.Link<ManufacturingProcess, false>;
@@ -176,6 +197,18 @@ export interface ResponsibilityAssignment extends $ObjectTypeDefinition {
        *   display name: 'AssignmentRole'
        */
       assignmentRole: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'AuthorityLevel'
+       */
+      authorityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +242,21 @@ export interface ResponsibilityAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPrimaryAssignee'
+       *   display name: 'IsActive'
        */
-      isPrimaryAssignee: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LeiIdentifier'
+       *   display name: 'OntologyVerificationState'
        */
-      leiIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
