@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ManufacturingProcess } from './ManufacturingProcess.js';
+import type { VehicleManufacturingPackage } from './VehicleManufacturingPackage.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,51 @@ import type {
 
 export namespace AutomotiveFileFormatCatalog {
   export type PropertyKeys =
-    | 'catalogedAt'
+    | 'canonicalTargetId'
+    | 'compatibilityScore'
     | 'createdAt'
+    | 'deprecationDate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'formatExtension'
     | 'formatName'
-    | 'formatVersion'
     | 'governanceStatus'
     | 'isDeprecated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly usedByProcesses: ManufacturingProcess.ObjectSet;
+    readonly package: $SingleLinkAccessor<VehicleManufacturingPackage>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompatibilityScore'
+     */
+    readonly compatibilityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DeprecationDate'
+     */
+    readonly deprecationDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,12 +95,6 @@ export namespace AutomotiveFileFormatCatalog {
     /**
      *   property status: active
      *
-     *   display name: 'FormatVersion'
-     */
-    readonly formatVersion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -95,6 +104,18 @@ export namespace AutomotiveFileFormatCatalog {
      *   display name: 'IsDeprecated'
      */
     readonly isDeprecated: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,13 +167,13 @@ export interface AutomotiveFileFormatCatalog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      usedByProcesses: $ObjectMetadata.Link<ManufacturingProcess, true>;
+      package: $ObjectMetadata.Link<VehicleManufacturingPackage, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +182,27 @@ export interface AutomotiveFileFormatCatalog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompatibilityScore'
+       */
+      compatibilityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DeprecationDate'
+       */
+      deprecationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,12 +236,6 @@ export interface AutomotiveFileFormatCatalog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FormatVersion'
-       */
-      formatVersion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -218,6 +245,18 @@ export interface AutomotiveFileFormatCatalog extends $ObjectTypeDefinition {
        *   display name: 'IsDeprecated'
        */
       isDeprecated: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

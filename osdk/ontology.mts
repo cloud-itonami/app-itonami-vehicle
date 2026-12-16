@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,97 +34,117 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-vehicle under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
-
-export const objVehicleManufacturingPackage = defineObject({
-  apiName: "VehicleManufacturingPackage",
-  displayName: "Vehicle Manufacturing Package",
-  pluralDisplayName: "Vehicle Manufacturing Packages",
-  description: "A top-level manufacturing package defining the complete build specification for a vehicle model or variant.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    packageName: str(),
-    vehicleModelCode: str(),
-    manufacturingStandard: str(),
-    isApproved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
 
 export const objVehicleComponent = defineObject({
   apiName: "VehicleComponent",
   displayName: "Vehicle Component",
   pluralDisplayName: "Vehicle Components",
-  description: "An individual component or subassembly referenced within a manufacturing package.",
+  description: "A physical automotive component tracked through its manufacturing lifecycle.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     componentName: str(),
-    componentCategory: str(),
-    materialGrade: str(),
-    unitWeightKg: dbl(),
-    isStandardPart: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    weightGrams: dbl(),
+    isPrototype: bool(),
+    lastModifiedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -131,7 +154,7 @@ export const objManufacturingProcess = defineObject({
   apiName: "ManufacturingProcess",
   displayName: "Manufacturing Process",
   pluralDisplayName: "Manufacturing Processes",
-  description: "An intermediate or final manufacturing process step within the production workflow.",
+  description: "A defined manufacturing process step or workflow applied to vehicle components.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -141,35 +164,14 @@ export const objManufacturingProcess = defineObject({
     processStage: str(),
     estimatedDurationMinutes: int(),
     isAutomated: bool(),
-    lastExecutedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objResponsibilityAssignment = defineObject({
-  apiName: "ResponsibilityAssignment",
-  displayName: "Responsibility Assignment",
-  pluralDisplayName: "Responsibility Assignments",
-  description: "A node in the responsibility assignment graph linking a process or component to an accountable entity.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    assigneeName: str(),
-    assignmentRole: str(),
-    leiIdentifier: str(),
-    isPrimaryAssignee: bool(),
-    assignedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastUpdatedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -179,7 +181,7 @@ export const objPatentLinkage = defineObject({
   apiName: "PatentLinkage",
   displayName: "Patent Linkage",
   pluralDisplayName: "Patent Linkages",
-  description: "A linkage record connecting a manufacturing artifact to a patent or intellectual property reference.",
+  description: "A linkage record connecting a vehicle component or process to an associated patent.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -187,13 +189,43 @@ export const objPatentLinkage = defineObject({
     entityId: str(),
     patentNumber: str(),
     patentTitle: str(),
-    jurisdictionCode: str(),
-    isGranted: bool(),
-    filingDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    linkageStrength: dbl(),
+    isEnforced: bool(),
+    registeredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objResponsibilityAssignment = defineObject({
+  apiName: "ResponsibilityAssignment",
+  displayName: "Responsibility Assignment",
+  pluralDisplayName: "Responsibility Assignments",
+  description: "An assignment record mapping a responsible party to a manufacturing process or component.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    assigneeName: str(),
+    assignmentRole: str(),
+    authorityLevel: int(),
+    isActive: bool(),
+    assignedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -211,22 +243,60 @@ export const objAutomotiveFileFormatCatalog = defineObject({
     entityId: str(),
     formatName: str(),
     formatExtension: str(),
-    formatVersion: str(),
     isDeprecated: bool(),
-    catalogedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    deprecationDate: ts(),
+    compatibilityScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkPackageContainsComponent = defineLink({
-  apiName: "packageContainsComponent",
+export const objVehicleManufacturingPackage = defineObject({
+  apiName: "VehicleManufacturingPackage",
+  displayName: "Vehicle Manufacturing Package",
+  pluralDisplayName: "Vehicle Manufacturing Packages",
+  description: "A composite package bundling components, processes, and approvals for a vehicle manufacturing run.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    packageName: str(),
+    packageVersion: str(),
+    isApproved: bool(),
+    approvedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkComponentBelongsToProcess = defineLink({
+  apiName: "componentBelongsToProcess",
   one: {
-    object: objVehicleManufacturingPackage,
+    object: objVehicleComponent,
+    metadata: {
+      apiName: "processes",
+      displayName: "processes",
+      pluralDisplayName: "processes",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objManufacturingProcess,
     metadata: {
       apiName: "components",
       displayName: "components",
@@ -234,20 +304,34 @@ export const linkPackageContainsComponent = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objVehicleComponent,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkProcessHasPatentLinkage = defineLink({
+  apiName: "processHasPatentLinkage",
+  one: {
+    object: objManufacturingProcess,
     metadata: {
-      apiName: "parentPackage",
-      displayName: "parentPackage",
-      pluralDisplayName: "parentPackage",
+      apiName: "patentLinkages",
+      displayName: "patentLinkages",
+      pluralDisplayName: "patentLinkages",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPatentLinkage,
+    metadata: {
+      apiName: "process",
+      displayName: "process",
+      pluralDisplayName: "process",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProcessAssignedToResponsibility = defineLink({
-  apiName: "processAssignedToResponsibility",
+export const linkProcessHasResponsibility = defineLink({
+  apiName: "processHasResponsibility",
   one: {
     object: objManufacturingProcess,
     metadata: {
@@ -269,86 +353,109 @@ export const linkProcessAssignedToResponsibility = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkComponentReferencedByProcess = defineLink({
-  apiName: "componentReferencedByProcess",
+export const linkPackageContainsComponent = defineLink({
+  apiName: "packageContainsComponent",
   one: {
-    object: objVehicleComponent,
-    metadata: {
-      apiName: "referencingProcesses",
-      displayName: "referencingProcesses",
-      pluralDisplayName: "referencingProcesses",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objManufacturingProcess,
-    metadata: {
-      apiName: "component",
-      displayName: "component",
-      pluralDisplayName: "component",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkPatentLinkedToPackage = defineLink({
-  apiName: "patentLinkedToPackage",
-  one: {
-    object: objPatentLinkage,
-    metadata: {
-      apiName: "linkedPackages",
-      displayName: "linkedPackages",
-      pluralDisplayName: "linkedPackages",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objVehicleManufacturingPackage,
     metadata: {
-      apiName: "patentLinkage",
-      displayName: "patentLinkage",
-      pluralDisplayName: "patentLinkage",
+      apiName: "components",
+      displayName: "components",
+      pluralDisplayName: "components",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVehicleComponent,
+    metadata: {
+      apiName: "package",
+      displayName: "package",
+      pluralDisplayName: "package",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFormatUsedByProcess = defineLink({
-  apiName: "formatUsedByProcess",
+export const linkPackageUsesFileFormat = defineLink({
+  apiName: "packageUsesFileFormat",
   one: {
-    object: objAutomotiveFileFormatCatalog,
+    object: objVehicleManufacturingPackage,
     metadata: {
-      apiName: "usedByProcesses",
-      displayName: "usedByProcesses",
-      pluralDisplayName: "usedByProcesses",
+      apiName: "fileFormats",
+      displayName: "fileFormats",
+      pluralDisplayName: "fileFormats",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objManufacturingProcess,
+    object: objAutomotiveFileFormatCatalog,
     metadata: {
-      apiName: "formatCatalogEntry",
-      displayName: "formatCatalogEntry",
-      pluralDisplayName: "formatCatalogEntry",
+      apiName: "package",
+      displayName: "package",
+      pluralDisplayName: "package",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiVehicleManufacturingToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiVehicleManufacturingGovernedRecords",
+      displayName: "itonamiVehicleManufacturingGovernedRecords",
+      pluralDisplayName: "itonamiVehicleManufacturingGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVehicleComponent,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiVehicleManufacturingToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiVehicleManufacturingDomainItems",
+      displayName: "itonamiVehicleManufacturingDomainItems",
+      pluralDisplayName: "itonamiVehicleManufacturingDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objVehicleComponent,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionApproveManufacturingPackage = defineCreateObjectAction({
   objectType: objVehicleManufacturingPackage,
   apiName: "approve-manufacturing-package",
   displayName: "Approve Manufacturing Package",
-  description: "Marks a vehicle manufacturing package as approved after review completion.",
+  description: "Approves a vehicle manufacturing package for production, setting the isApproved flag and recording the approval timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     packageName: reqStr(),
-    vehicleModelCode: reqStr(),
-    manufacturingStandard: reqStr(),
+    packageVersion: reqStr(),
+    isApproved: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -361,32 +468,13 @@ export const actionAssignResponsibility = defineCreateObjectAction({
   objectType: objResponsibilityAssignment,
   apiName: "assign-responsibility",
   displayName: "Assign Responsibility",
-  description: "Creates or updates a responsibility assignment linking an entity to a manufacturing process or component.",
+  description: "Creates or updates a responsibility assignment linking a responsible party to a manufacturing process.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     assigneeName: reqStr(),
     assignmentRole: reqStr(),
-    leiIdentifier: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterPatentLinkage = defineCreateObjectAction({
-  objectType: objPatentLinkage,
-  apiName: "register-patent-linkage",
-  displayName: "Register Patent Linkage",
-  description: "Registers a new patent or IP linkage against a manufacturing artifact.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    patentNumber: reqStr(),
-    patentTitle: reqStr(),
-    jurisdictionCode: reqStr(),
+    authorityLevel: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -399,13 +487,32 @@ export const actionDeprecateFileFormat = defineCreateObjectAction({
   objectType: objAutomotiveFileFormatCatalog,
   apiName: "deprecate-file-format",
   displayName: "Deprecate File Format",
-  description: "Flags an automotive file format entry as deprecated in the catalog.",
+  description: "Marks an automotive file format as deprecated and records the deprecation date.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     formatName: reqStr(),
     formatExtension: reqStr(),
-    formatVersion: reqStr(),
+    isDeprecated: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionRegisterPatentLinkage = defineCreateObjectAction({
+  objectType: objPatentLinkage,
+  apiName: "register-patent-linkage",
+  displayName: "Register Patent Linkage",
+  description: "Registers a new patent-to-component or patent-to-process linkage with computed linkage strength.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    patentNumber: reqStr(),
+    patentTitle: reqStr(),
+    linkageStrength: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -418,13 +525,13 @@ export const actionUpdateComponentWeight = defineCreateObjectAction({
   objectType: objVehicleComponent,
   apiName: "update-component-weight",
   displayName: "Update Component Weight",
-  description: "Updates the unit weight specification for a vehicle component.",
+  description: "Updates the weight specification of a vehicle component and records the modification timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     componentName: reqStr(),
-    componentCategory: reqStr(),
-    materialGrade: reqStr(),
+    weightGrams: reqDbl(),
+    isPrototype: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

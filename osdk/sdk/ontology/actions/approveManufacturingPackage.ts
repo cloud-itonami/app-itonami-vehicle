@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveManufacturingPackage {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    approvedAt: {
+      displayName: 'ApprovedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -44,19 +56,31 @@ export namespace approveManufacturingPackage {
     isApproved: {
       displayName: 'IsApproved';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    manufacturingStandard: {
-      displayName: 'ManufacturingStandard';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     packageName: {
       displayName: 'PackageName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    packageVersion: {
+      displayName: 'PackageVersion';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -71,18 +95,16 @@ export namespace approveManufacturingPackage {
       nullable: false;
       type: 'string';
     };
-    vehicleModelCode: {
-      displayName: 'VehicleModelCode';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Marks a vehicle manufacturing package as approved after review completion.
+   * Approves a vehicle manufacturing package for production, setting the isApproved flag and recording the approval timestamp.
    */
   export interface Params {
+    readonly approvedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,23 +115,25 @@ export namespace approveManufacturingPackage {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isApproved: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly manufacturingStandard: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly packageName: ActionParam.PrimitiveType<'string'>;
+
+    readonly packageVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly vehicleModelCode: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a vehicle manufacturing package as approved after review completion.
+     * Approves a vehicle manufacturing package for production, setting the isApproved flag and recording the approval timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveManufacturingPackage.Params,
@@ -124,28 +148,31 @@ export namespace approveManufacturingPackage {
 }
 
 /**
- * Marks a vehicle manufacturing package as approved after review completion.
+ * Approves a vehicle manufacturing package for production, setting the isApproved flag and recording the approval timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [approvedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isApproved]
- * @param {ActionParam.PrimitiveType<"string">} manufacturingStandard
+ * @param {ActionParam.PrimitiveType<"boolean">} isApproved
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} packageName
+ * @param {ActionParam.PrimitiveType<"string">} packageVersion
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} vehicleModelCode
  */
 export interface approveManufacturingPackage extends ActionDefinition<approveManufacturingPackage.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveManufacturingPackage';
-    description: 'Marks a vehicle manufacturing package as approved after review completion.';
+    description: 'Approves a vehicle manufacturing package for production, setting the isApproved flag and recording the approval timestamp.';
     displayName: 'Approve Manufacturing Package';
     modifiedEntities: {
       VehicleManufacturingPackage: {

@@ -11,16 +11,28 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace deprecateFileFormat {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    catalogedAt: {
-      displayName: 'CatalogedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    compatibilityScore: {
+      displayName: 'CompatibilityScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    deprecationDate: {
+      displayName: 'DeprecationDate';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -53,12 +65,6 @@ export namespace deprecateFileFormat {
       nullable: false;
       type: 'string';
     };
-    formatVersion: {
-      displayName: 'FormatVersion';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -68,8 +74,20 @@ export namespace deprecateFileFormat {
     isDeprecated: {
       displayName: 'IsDeprecated';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +104,16 @@ export namespace deprecateFileFormat {
   };
 
   /**
-   * Flags an automotive file format entry as deprecated in the catalog.
+   * Marks an automotive file format as deprecated and records the deprecation date.
    */
   export interface Params {
-    readonly catalogedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly compatibilityScore?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly deprecationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +125,13 @@ export namespace deprecateFileFormat {
 
     readonly formatName: ActionParam.PrimitiveType<'string'>;
 
-    readonly formatVersion: ActionParam.PrimitiveType<'string'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDeprecated?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isDeprecated: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace deprecateFileFormat {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Flags an automotive file format entry as deprecated in the catalog.
+     * Marks an automotive file format as deprecated and records the deprecation date.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: deprecateFileFormat.Params,
@@ -132,29 +156,32 @@ export namespace deprecateFileFormat {
 }
 
 /**
- * Flags an automotive file format entry as deprecated in the catalog.
+ * Marks an automotive file format as deprecated and records the deprecation date.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [catalogedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [compatibilityScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [deprecationDate]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} formatExtension
  * @param {ActionParam.PrimitiveType<"string">} formatName
- * @param {ActionParam.PrimitiveType<"string">} formatVersion
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDeprecated]
+ * @param {ActionParam.PrimitiveType<"boolean">} isDeprecated
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface deprecateFileFormat extends ActionDefinition<deprecateFileFormat.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'deprecateFileFormat';
-    description: 'Flags an automotive file format entry as deprecated in the catalog.';
+    description: 'Marks an automotive file format as deprecated and records the deprecation date.';
     displayName: 'Deprecate File Format';
     modifiedEntities: {
       AutomotiveFileFormatCatalog: {

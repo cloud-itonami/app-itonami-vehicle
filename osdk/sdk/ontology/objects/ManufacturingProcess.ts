@@ -1,9 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ResponsibilityAssignment } from './ResponsibilityAssignment.js';
 import type { VehicleComponent } from './VehicleComponent.js';
-import type { AutomotiveFileFormatCatalog } from './AutomotiveFileFormatCatalog.js';
+import type { PatentLinkage } from './PatentLinkage.js';
+import type { ResponsibilityAssignment } from './ResponsibilityAssignment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,6 +19,7 @@ import type {
 
 export namespace ManufacturingProcess {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -26,19 +27,27 @@ export namespace ManufacturingProcess {
     | 'executionMode'
     | 'governanceStatus'
     | 'isAutomated'
-    | 'lastExecutedAt'
+    | 'lastUpdatedAt'
+    | 'ontologyVerificationState'
     | 'processName'
     | 'processStage'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly component: $SingleLinkAccessor<VehicleComponent>;
-    readonly formatCatalogEntry: $SingleLinkAccessor<AutomotiveFileFormatCatalog>;
+    readonly components: $SingleLinkAccessor<VehicleComponent>;
+    readonly patentLinkages: PatentLinkage.ObjectSet;
     readonly responsibilityAssignments: ResponsibilityAssignment.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,9 +93,15 @@ export namespace ManufacturingProcess {
     /**
      *   property status: active
      *
-     *   display name: 'LastExecutedAt'
+     *   display name: 'LastUpdatedAt'
      */
-    readonly lastExecutedAt: $PropType['timestamp'] | undefined;
+    readonly lastUpdatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -99,6 +114,12 @@ export namespace ManufacturingProcess {
      *   display name: 'ProcessStage'
      */
     readonly processStage: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +162,7 @@ export interface ManufacturingProcess extends $ObjectTypeDefinition {
     strictProps: ManufacturingProcess.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ManufacturingProcess';
-    description: 'An intermediate or final manufacturing process step within the production workflow.';
+    description: 'A defined manufacturing process step or workflow applied to vehicle components.';
     displayName: 'Manufacturing Process';
     icon: {
       type: 'blueprint';
@@ -150,20 +171,26 @@ export interface ManufacturingProcess extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      component: $ObjectMetadata.Link<VehicleComponent, false>;
-      formatCatalogEntry: $ObjectMetadata.Link<AutomotiveFileFormatCatalog, false>;
+      components: $ObjectMetadata.Link<VehicleComponent, false>;
+      patentLinkages: $ObjectMetadata.Link<PatentLinkage, true>;
       responsibilityAssignments: $ObjectMetadata.Link<ResponsibilityAssignment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +236,15 @@ export interface ManufacturingProcess extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastExecutedAt'
+       *   display name: 'LastUpdatedAt'
        */
-      lastExecutedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastUpdatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,6 +257,12 @@ export interface ManufacturingProcess extends $ObjectTypeDefinition {
        *   display name: 'ProcessStage'
        */
       processStage: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
